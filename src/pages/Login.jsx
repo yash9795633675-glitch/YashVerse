@@ -1,65 +1,82 @@
-import { FaEnvelope, FaLock, FaGoogle } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+import { FaGoogle, FaGithub } from "react-icons/fa";
 
 function Login() {
+  const navigate = useNavigate();
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    localStorage.setItem("name", name);
+localStorage.setItem("email", email);
+    navigate("/dashboard");
+  };
+
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center px-6">
+    <section className="min-h-screen bg-slate-950 flex items-center justify-center px-6">
 
-      <div className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl p-8">
+      <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl">
 
-        <h1 className="text-4xl font-bold text-white text-center">
+        <h1 className="text-4xl font-bold text-center text-white mb-2">
           Welcome Back 👋
         </h1>
 
-        <p className="text-gray-400 text-center mt-3">
-          Login to continue your YashVerse journey.
+        <p className="text-slate-400 text-center mb-8">
+          Login to continue to YashVerse
         </p>
 
-        <form className="mt-8 space-y-5">
+        <form className="space-y-5" onSubmit={handleLogin}>
 
-          <div className="relative">
-            <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+          <input
+            type="email"
+            placeholder="Email Address"
+            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-5 py-4 text-white outline-none focus:border-blue-500"
+          />
 
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="w-full bg-slate-800 text-white rounded-xl border border-slate-700 py-4 pl-12 pr-4 outline-none focus:border-blue-500"
-            />
-          </div>
-
-          <div className="relative">
-            <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-
-            <input
-              type="password"
-              placeholder="Enter your password"
-              className="w-full bg-slate-800 text-white rounded-xl border border-slate-700 py-4 pl-12 pr-4 outline-none focus:border-blue-500"
-            />
-          </div>
-
-          <button className="w-full bg-blue-600 hover:bg-blue-700 transition py-4 rounded-xl text-white font-semibold">
-            Login
-          </button>
+          <input
+            type="password"
+            placeholder="Password"
+            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-5 py-4 text-white outline-none focus:border-blue-500"
+          />
 
           <button
-            type="button"
-            className="w-full border border-slate-700 py-4 rounded-xl text-white flex items-center justify-center gap-3 hover:bg-slate-800 transition"
+            type="submit"
+            className="w-full bg-blue-600 hover:bg-blue-700 py-4 rounded-xl text-white font-semibold transition"
           >
-            <FaGoogle />
-            Continue with Google
+            Login
           </button>
 
         </form>
 
-        <p className="text-center text-gray-400 mt-6">
-          Don&apos;t have an account?
-          <span className="text-blue-500 cursor-pointer">
-            {" "}Sign Up
-          </span>
+        <div className="flex items-center gap-4 my-6">
+          <div className="h-[1px] bg-slate-700 flex-1"></div>
+          <span className="text-slate-400 text-sm">OR</span>
+          <div className="h-[1px] bg-slate-700 flex-1"></div>
+        </div>
+
+        <div className="space-y-4">
+
+          <button className="w-full border border-slate-700 py-3 rounded-xl flex items-center justify-center gap-3 text-white hover:bg-slate-800">
+            <FaGoogle />
+            Continue with Google
+          </button>
+
+          <button className="w-full border border-slate-700 py-3 rounded-xl flex items-center justify-center gap-3 text-white hover:bg-slate-800">
+            <FaGithub />
+            Continue with GitHub
+          </button>
+
+        </div>
+
+        <p className="text-center text-slate-400 mt-8">
+          Don't have an account?{" "}
+          <Link to="/signup" className="text-blue-500">
+            Sign Up
+          </Link>
         </p>
 
       </div>
 
-    </div>
+    </section>
   );
 }
 

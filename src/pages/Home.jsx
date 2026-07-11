@@ -5,7 +5,7 @@ import Stats from "../components/Stats";
 import Features from "../components/Features";
 import Subjects from "../components/Subjects";
 import AISection from "../components/AISection";
-
+import AIChatbot from "../components/AIChatbot";
 function Home() {
   return (
     <>
@@ -17,6 +17,7 @@ function Home() {
         <Features />
         <Subjects />
         <AISection />
+        <AIChatbot />
         <PYQSection />
       </div>
     </>
