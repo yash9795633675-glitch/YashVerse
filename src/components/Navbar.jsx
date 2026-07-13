@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  FaMoon,
   FaUserCircle,
   FaBars,
   FaTimes,
@@ -51,6 +50,13 @@ function Navbar() {
             </Link>
 
             <Link
+              to="/syllabus"
+              className="hover:text-blue-400 transition"
+            >
+              Syllabus
+            </Link>
+
+            <Link
               to="/dashboard"
               className="hover:text-blue-400 transition"
             >
@@ -70,10 +76,6 @@ function Navbar() {
 
           <div className="hidden md:flex items-center gap-4">
 
-            <button className="text-white text-xl hover:text-yellow-400 transition">
-              <FaMoon />
-            </button>
-
             <Link
               to="/profile"
               className="text-white text-2xl hover:text-blue-400 transition"
@@ -83,7 +85,7 @@ function Navbar() {
 
             <Link
               to="/login"
-              className="bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-xl"
+              className="bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-xl transition"
             >
               Login
             </Link>
@@ -137,6 +139,10 @@ function Navbar() {
 
           <Link to="/pyq" onClick={() => setMenuOpen(false)}>
             PYQs
+          </Link>
+
+          <Link to="/syllabus" onClick={() => setMenuOpen(false)}>
+            Syllabus
           </Link>
 
           <Link to="/dashboard" onClick={() => setMenuOpen(false)}>

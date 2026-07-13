@@ -1,22 +1,32 @@
 import { FaDownload, FaFilePdf } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 function PYQSection() {
   const pyqs = [
     {
       year: "1st Year",
-      subjects: "Engineering Mathematics 1, Engineering Mathematics 2, Engineering Physics,Engineering Chemistry,Fundamental of Mechanical Engineering,Fundamental of Electronics Engineering,Fundamental of Electrical Engineering,Soft Skills,Programming for Problem Solving,Environment and Ecology",
+      subjects:
+        "Engineering Mathematics 1, Engineering Mathematics 2, Engineering Physics, Engineering Chemistry, Fundamental of Mechanical Engineering, Fundamental of Electronics Engineering, Fundamental of Electrical Engineering, Soft Skills, Programming for Problem Solving, Environment and Ecology",
+      path: "/pyq/1st Year",
     },
+
     {
       year: "2nd Year",
-      subjects: "DBMS, OS, DSA,Python,JavaScript,Computer Networks,Software Engineering,Data Science,Artificial Intelligence",
+      subjects:
+        "DBMS, OS, DSA, Python, JavaScript, Computer Networks, Software Engineering, Data Science, Artificial Intelligence",
+      path: "/pyq/2nd Year",
     },
+
     {
       year: "3rd Year",
       subjects: "Machine Learning, AI, CN",
+      path: "/pyq/3rd Year",
     },
+
     {
       year: "4th Year",
       subjects: "Projects & Placements",
+      path: "/pyq/4th Year",
     },
   ];
 
@@ -29,7 +39,7 @@ function PYQSection() {
         </h2>
 
         <p className="text-center text-gray-400 mb-14">
-          Download previous year question papers Year wise.
+          Download previous year question papers year wise.
         </p>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -47,16 +57,20 @@ function PYQSection() {
                 {item.year}
               </h3>
 
-              <p className="text-gray-400 mb-6">
+              <p className="text-gray-400 mb-6 text-sm">
                 {item.subjects}
               </p>
 
-              <button className="w-full bg-blue-600 hover:bg-blue-700 transition py-3 rounded-xl text-white font-semibold flex items-center justify-center gap-2">
+              <Link
+                to={item.path}
+                className="w-full bg-blue-600 hover:bg-blue-700 transition py-3 rounded-xl text-white font-semibold flex items-center justify-center gap-2"
+              >
                 <FaDownload />
-                Download
-              </button>
+                Open PYQs
+              </Link>
             </div>
           ))}
+
         </div>
 
       </div>

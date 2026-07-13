@@ -1,20 +1,75 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FaBook, FaPlus, FaTrash } from "react-icons/fa";
 
 function StudyPlanner() {
+  const email = localStorage.getItem("email");
+
   const [task, setTask] = useState("");
   const [tasks, setTasks] = useState([]);
+
+  useEffect(() => {
+    const savedTasks = JSON.parse(
+      localStorage.getItem(`tasks_${email}`)
+    );
+
+    if (savedTasks) {
+      setTasks(savedTasks);
+    }
+  }, [email]);
 
   const addTask = () => {
     if (task.trim() === "") return;
 
-    setTasks([...tasks, task]);
+    const updatedTasks = [...tasks, task];
+
+    setTasks(updatedTasks);
+
+    localStorage.setItem(
+      `tasks_${email}`,
+      JSON.stringify(updatedTasks)
+    );
+
+    const today = new Date().toDateString();
+
+    const lastVisit = localStorage.getItem(
+      `lastVisit_${email}`
+    );
+
+    let streak =
+      Number(
+        localStorage.getItem(
+          `streak_${email}`
+        )
+      ) || 0;
+
+    if (lastVisit !== today) {
+      streak += 1;
+
+      localStorage.setItem(
+        `streak_${email}`,
+        streak
+      );
+
+      localStorage.setItem(
+        `lastVisit_${email}`,
+        today
+      );
+    }
+
     setTask("");
   };
 
   const deleteTask = (index) => {
-    const updatedTasks = tasks.filter((_, i) => i !== index);
+    const updatedTasks = tasks.filter(
+      (_, i) => i !== index
+    );
+
     setTasks(updatedTasks);
+
+    localStorage.setItem(
+      `tasks_${email}`,
+      JSON.stringify(updatedTasks)
+    );
   };
 
   return (
@@ -70,6 +125,7 @@ function StudyPlanner() {
                   >
                     <FaTrash />
                   </button>
+
                 </div>
               ))
             )}

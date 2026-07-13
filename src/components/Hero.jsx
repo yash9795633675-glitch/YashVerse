@@ -1,191 +1,257 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FaArrowRight, FaRobot, FaSearch } from "react-icons/fa";
+
+import {
+  FaBook,
+  FaFileAlt,
+  FaRobot,
+  FaChartLine,
+  FaSearch,
+} from "react-icons/fa";
 
 function Hero() {
   const navigate = useNavigate();
+
   const [search, setSearch] = useState("");
 
-  const data = [
-    "Engineering Mathematics 1",
-    "Engineering Mathematics 2",
-    "Engineering Physics",
-    "Engineering Chemistry",
-    "Fundamental of Mechanical Engineering",
-    "Fundamental of Electronics Engineering",
-    "Fundamental of Electrical Engineering",
-    "Soft Skills",
-    "Programming for Problem Solving",
-    "Environment and Ecology",
-    "DBMS",
-    "Operating System",
-    "Data Structures",
-    "Python",
-    "JavaScript",
-    "Computer Networks",
-    "Software Engineering",
-    "Data Science",
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Projects & Placements",
-    "PYQ",
-    "SGPA",
-    "AI Chatbot",
+  const subjects = [
+    {
+      name: "Engineering Mathematics 1",
+      year: "1st Year",
+    },
+    {
+      name: "Engineering Mathematics 2",
+      year: "1st Year",
+    },
+    {
+      name: "Engineering Physics",
+      year: "1st Year",
+    },
+    {
+      name: "Engineering Chemistry",
+      year: "1st Year",
+    },
+    {
+      name: "Programming for Problem Solving",
+      year: "1st Year",
+    },
+    {
+      name: "Fundamental of Mechanical Engineering",
+      year: "1st Year",
+    },
+    {
+      name: "Fundamental of Electronics Engineering",
+      year: "1st Year",
+    },
+    {
+      name: "Fundamental of Electrical Engineering",
+      year: "1st Year",
+    },
+    {
+      name: "Python",
+      year: "2nd Year",
+    },
+    {
+      name: "Data Science",
+      year: "2nd Year",
+    },
+    {
+      name: "Artificial Intelligence",
+      year: "2nd Year",
+    },
+    {
+      name: "DBMS",
+      year: "2nd Year",
+    },
+    {
+      name: "Operating System",
+      year: "2nd Year",
+    },
+    {
+      name: "Computer Networks",
+      year: "2nd Year",
+    },
+    {
+      name: "Software Engineering",
+      year: "2nd Year",
+    },
+    {
+      name: "Machine Learning",
+      year: "3rd Year",
+    },
   ];
 
-  const filteredData = data.filter((item) =>
-    item.toLowerCase().includes(search.toLowerCase())
+  const filteredSubjects = subjects.filter((subject) =>
+    subject.name.toLowerCase().includes(search.toLowerCase())
   );
 
-  const handleSearch = (selectedItem = search) => {
-    if (selectedItem.trim() === "") return;
+  const handleSearch = (selectedSubject = search) => {
+    const foundSubject = subjects.find(
+      (item) =>
+        item.name.toLowerCase() ===
+        selectedSubject.toLowerCase()
+    );
 
-    const query = selectedItem.toLowerCase();
-
-    if (
-      query.includes("pyq") ||
-      query.includes("question") ||
-      query.includes("paper")
-    ) {
-      navigate("/pyq");
-    } else if (
-      query.includes("sgpa") ||
-      query.includes("calculator")
-    ) {
-      navigate("/sgpa");
-    } else if (
-      query.includes("ai") ||
-      query.includes("chatbot")
-    ) {
-      navigate("/dashboard");
-    } else {
-      navigate("/notes");
+    if (!foundSubject) {
+      alert("Subject not found 😅");
+      return;
     }
+
+    navigate(
+      `/subject/${encodeURIComponent(
+        foundSubject.year
+      )}/${encodeURIComponent(foundSubject.name)}`
+    );
+
+    setSearch("");
   };
 
+  const stats = [
+    {
+      icon: <FaBook />,
+      number: "200+",
+      title: "Study Notes",
+    },
+    {
+      icon: <FaFileAlt />,
+      number: "500+",
+      title: "PYQs",
+    },
+    {
+      icon: <FaRobot />,
+      number: "24/7",
+      title: "AI Assistant",
+    },
+    {
+      icon: <FaChartLine />,
+      number: "1000+",
+      title: "Students",
+    },
+  ];
+
   return (
-    <section className="relative overflow-hidden bg-slate-950 text-white py-24 px-6">
-      {/* Background Glow */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-blue-600/20 blur-[120px] rounded-full"></div>
-
-      <div className="absolute bottom-10 right-10 w-80 h-80 bg-purple-600/20 blur-[120px] rounded-full"></div>
-
-      <div className="max-w-7xl mx-auto text-center relative z-10">
+    <section className="min-h-screen bg-slate-950 text-white px-6 pt-20">
+      <div className="max-w-7xl mx-auto">
 
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          className="text-center"
+          initial={{ opacity: 0, y: -40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="inline-flex items-center gap-2 bg-slate-800 border border-slate-700 px-4 py-2 rounded-full mb-8"
         >
-          <FaRobot className="text-blue-400" />
+          <h1 className="text-5xl md:text-7xl font-extrabold leading-tight">
+            Welcome to
+            <span className="text-blue-500"> YashVerse</span>
+          </h1>
 
-          <span>AI Powered Learning Platform</span>
-        </motion.div>
+          <p className="text-slate-400 text-lg mt-6 max-w-3xl mx-auto">
+           The one platform every AKTU student needs.
+          </p>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-5xl md:text-7xl font-extrabold leading-tight"
-        >
-          Study Smarter with
-          <br />
+          {/* Search Bar */}
 
-          <span className="text-blue-500">
-            YashVerse
-          </span>
-        </motion.h1>
+          <div className="max-w-3xl mx-auto mt-10 relative">
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="text-slate-400 text-xl max-w-3xl mx-auto mt-8"
-        >
-          One Platform. Every AKTU Student Needs.
-          <br />
-          Access Notes, PYQs, AI Assistant,
-          Study Planner, SGPA Calculator and much more.
-        </motion.p>
+            <div className="relative">
 
-        {/* Search Box */}
+              <input
+                type="text"
+                placeholder="Search for a subject..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    handleSearch();
+                  }
+                }}
+                className="w-full bg-slate-900 border border-slate-700 rounded-2xl pl-16 pr-28 py-5 text-white outline-none focus:border-blue-500"
+              />
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className="mt-8 flex flex-col items-center"
-        >
-          <div className="relative w-full md:w-[700px]">
+              <FaSearch className="absolute left-7 top-1/2 -translate-y-1/2 text-slate-400 text-xl" />
 
-            <FaSearch className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-lg" />
+              <button
+                onClick={() => handleSearch()}
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-blue-600 hover:bg-blue-700 px-5 py-3 rounded-xl transition"
+              >
+                Search
+              </button>
 
-            <input
-              type="text"
-              placeholder="Search Notes, PYQs, Subjects..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  handleSearch();
-                }
-              }}
-              className="w-full bg-slate-900 border border-slate-700 rounded-2xl py-5 pl-14 pr-6 outline-none text-lg focus:border-blue-500"
-            />
+            </div>
+
+            {search && filteredSubjects.length > 0 && (
+              <div className="absolute left-0 top-[85px] w-full bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl z-50">
+
+                {filteredSubjects.map((subject, index) => (
+                  <button
+                    key={index}
+                    onClick={() =>
+                      handleSearch(subject.name)
+                    }
+                    className="w-full text-left px-5 py-4 hover:bg-slate-800 transition"
+                  >
+                    {subject.name}
+                  </button>
+                ))}
+
+              </div>
+            )}
 
           </div>
 
-          {search && (
-            <div className="mt-4 w-full md:w-[700px] bg-slate-900 border border-slate-700 rounded-2xl p-4 text-left">
+          {/* Buttons */}
 
-              {filteredData.length > 0 ? (
+          <div className="flex flex-col md:flex-row justify-center gap-5 mt-10">
 
-                filteredData.map((item, index) => (
-                  <p
-                    key={index}
-                    onClick={() => {
-                      setSearch(item);
-                      handleSearch(item);
-                    }}
-                    className="py-2 px-2 hover:bg-slate-800 rounded-lg cursor-pointer"
-                  >
-                    {item}
-                  </p>
-                ))
+            <Link
+              to="/notes"
+              className="bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-2xl font-semibold transition"
+            >
+              Explore Notes 📚
+            </Link>
 
-              ) : (
+            <Link
+              to="/pyq"
+              className="border border-slate-700 hover:border-blue-500 px-8 py-4 rounded-2xl font-semibold transition"
+            >
+              Previous Papers 📄
+            </Link>
 
-                <p className="text-gray-400">
-                  No results found.
-                </p>
-
-              )}
-
-            </div>
-          )}
+          </div>
 
         </motion.div>
 
-        {/* Buttons */}
+        {/* Stats */}
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-          className="flex flex-wrap justify-center gap-5 mt-10"
-        >
-          <button className="bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-xl text-lg font-semibold flex items-center gap-2 transition">
-            Explore Now
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20">
 
-            <FaArrowRight />
-          </button>
+          {stats.map((item, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.1,
+              }}
+              className="bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center hover:border-blue-500 hover:-translate-y-2 transition duration-300"
+            >
+              <div className="text-4xl text-blue-500 flex justify-center mb-4">
+                {item.icon}
+              </div>
 
-          <button className="border border-slate-600 px-8 py-4 rounded-xl text-lg hover:bg-slate-800 transition">
-            AI Assistant
-          </button>
-        </motion.div>
+              <h2 className="text-3xl font-bold">
+                {item.number}
+              </h2>
+
+              <p className="text-slate-400 mt-2">
+                {item.title}
+              </p>
+
+            </motion.div>
+          ))}
+
+        </div>
 
       </div>
     </section>

@@ -1,53 +1,12 @@
-import { FaFilePdf, FaDownload } from "react-icons/fa";
+import { FaFilePdf } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 function PYQ() {
-  const pyqs = [
-    {
-      year: "1st Year",
-      papers: [
-        "Engineering Mathematics 1",
-        "Engineering Mathematics 2",
-        "Engineering Physics",
-        "Engineering Chemistry",
-        "Fundamental of Mechanical Engineering",
-        "Fundamental of Electronics Engineering",
-        "Fundamental of Electrical Engineering",
-        "Soft Skills",
-        "Programming for Problem Solving",
-        "Environment and Ecology",
-      ],
-    },
-
-    {
-      year: "2nd Year",
-      papers: [
-        "DBMS",
-        "Operating System",
-        "Data Structures",
-        "Python",
-        "JavaScript",
-        "Computer Networks",
-        "Software Engineering",
-        "Data Science",
-        "Artificial Intelligence",
-      ],
-    },
-
-    {
-      year: "3rd Year",
-      papers: [
-        "Machine Learning",
-        "Artificial Intelligence",
-        "Computer Networks",
-      ],
-    },
-
-    {
-      year: "4th Year",
-      papers: [
-        "Projects & Placements",
-      ],
-    },
+  const years = [
+    "1st Year",
+    "2nd Year",
+    "3rd Year",
+    "4th Year",
   ];
 
   return (
@@ -59,42 +18,27 @@ function PYQ() {
         </h1>
 
         <p className="text-slate-400 text-center mb-10">
-          Download year-wise previous year question papers.
+          Select your year to access PYQs.
         </p>
 
         <div className="grid md:grid-cols-2 gap-8">
 
-          {pyqs.map((item, index) => (
-            <div
+          {years.map((year, index) => (
+            <Link
               key={index}
-              className="bg-slate-900 border border-slate-800 rounded-3xl p-8 hover:border-blue-500 transition duration-300"
+              to={`/pyq/${encodeURIComponent(year)}`}
+              className="bg-slate-900 border border-slate-800 rounded-3xl p-8 hover:border-blue-500 hover:scale-105 transition duration-300"
             >
+              <FaFilePdf className="text-5xl text-red-500 mb-5" />
 
-              <FaFilePdf className="text-4xl text-red-500 mb-5" />
-
-              <h2 className="text-2xl font-bold mb-5">
-                {item.year}
+              <h2 className="text-3xl font-bold">
+                {year}
               </h2>
 
-              <div className="space-y-2 mb-6">
-
-                {item.papers.map((paper, i) => (
-                  <p
-                    key={i}
-                    className="text-slate-300"
-                  >
-                    • {paper}
-                  </p>
-                ))}
-
-              </div>
-
-              <button className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 px-5 py-3 rounded-xl">
-                <FaDownload />
-                Download PYQs
-              </button>
-
-            </div>
+              <p className="text-slate-400 mt-3">
+                Open Subjects →
+              </p>
+            </Link>
           ))}
 
         </div>

@@ -1,77 +1,70 @@
-import {
-  FaCalculator,
-  FaPython,
-  FaDatabase,
-  FaBrain,
-  FaNetworkWired,
-  FaFileAlt,
-  FaBook,
-  FaCode,
-} from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 function Subjects() {
   const subjects = [
     {
-      name: "Engineering Mathematics",
-      icon: <FaCalculator />,
+      name: "Engineering Mathematics 1",
+      icon: "📘",
     },
+
     {
-      name: "Python Programming",
-      icon: <FaPython />,
+      name: "Programming for Problem Solving",
+      icon: "💻",
     },
+
     {
-      name: "Operating System",
-      icon: <FaCode />,
+      name: "Engineering Physics",
+      icon: "⚛️",
     },
+
     {
-      name: "Data Structures",
-      icon: <FaBook />,
+      name: "Engineering Chemistry",
+      icon: "🧪",
     },
+
     {
-      name: "DBMS",
-      icon: <FaDatabase />,
+      name: "Python",
+      icon: "🐍",
     },
+
     {
-      name: "Artificial Intelligence",
-      icon: <FaBrain />,
-    },
-    {
-      name: "Computer Networks",
-      icon: <FaNetworkWired />,
-    },
-    {
-      name: "AKTU PYQs",
-      icon: <FaFileAlt />,
+      name: "Data Science",
+      icon: "📊",
     },
   ];
 
   return (
-    <section className="bg-[#0F172A] py-20 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section className="bg-slate-950 py-20 px-6">
+      <div className="max-w-7xl mx-auto">
 
-        <h2 className="text-5xl font-bold text-center text-white mb-4">
-          Trending Subjects
+        <h2 className="text-4xl font-bold text-center text-white mb-3">
+          Trending Subjects 📚
         </h2>
 
-        <p className="text-center text-gray-400 mb-14">
-          Explore the most important subjects for AKTU students.
+        <p className="text-center text-slate-400 mb-12">
+          Open notes, PYQs and syllabus quickly.
         </p>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
           {subjects.map((subject, index) => (
-            <div
+            <Link
               key={index}
-              className="bg-slate-800 border border-slate-700 rounded-3xl p-6 hover:border-blue-500 hover:-translate-y-2 transition duration-300 cursor-pointer"
+              to={`/subject/${encodeURIComponent(subject.name)}`}
+              className="bg-slate-900 border border-slate-800 rounded-3xl p-8 hover:border-blue-500 hover:-translate-y-2 transition duration-300"
             >
-              <div className="text-4xl text-blue-500 mb-4">
+              <div className="text-6xl mb-5">
                 {subject.icon}
               </div>
 
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className="text-2xl font-bold text-white mb-2">
                 {subject.name}
               </h3>
-            </div>
+
+              <p className="text-slate-400">
+                Notes • PYQs • Syllabus
+              </p>
+            </Link>
           ))}
 
         </div>

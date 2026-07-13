@@ -1,6 +1,70 @@
-import { FaUser, FaEnvelope, FaLock } from "react-icons/fa";
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+
+import {
+  FaUser,
+  FaEnvelope,
+  FaLock,
+} from "react-icons/fa";
+
+import { auth } from "../firebase";
+
+import { createUserWithEmailAndPassword } from "firebase/auth";
 
 function Signup() {
+  const navigate = useNavigate();
+
+  const [name, setName] = useState("");
+
+  const [email, setEmail] = useState("");
+
+  const [password, setPassword] = useState("");
+
+  const handleSignup = async (e) => {
+    e.preventDefault();
+
+    if (!name || !email || !password) {
+      alert("Please fill all fields ⚠️");
+      return;
+    }
+
+    if (password.length < 6) {
+      alert("Password must be at least 6 characters");
+      return;
+    }
+
+    try {
+      const userCredential =
+        await createUserWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+      const user = userCredential.user;
+
+      localStorage.setItem("name", name);
+
+      localStorage.setItem("email", user.email);
+
+      alert("Account created successfully 🚀");
+
+      navigate("/");
+    } catch (error) {
+      if (error.code === "auth/email-already-in-use") {
+        alert("This email is already registered.");
+      } else if (error.code === "auth/invalid-email") {
+        alert("Please enter a valid email.");
+      } else if (error.code === "auth/weak-password") {
+        alert("Password is too weak.");
+      } else {
+        alert("Something went wrong.");
+      }
+
+      console.log(error);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center px-6">
       <div className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl p-8">
@@ -13,7 +77,10 @@ function Signup() {
           Join YashVerse and start learning smarter.
         </p>
 
-        <form className="mt-8 space-y-5">
+        <form
+          onSubmit={handleSignup}
+          className="mt-8 space-y-5"
+        >
 
           <div className="relative">
             <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -21,6 +88,10 @@ function Signup() {
             <input
               type="text"
               placeholder="Full Name"
+              value={name}
+              onChange={(e) =>
+                setName(e.target.value)
+              }
               className="w-full bg-slate-800 text-white rounded-xl border border-slate-700 py-4 pl-12 pr-4 outline-none focus:border-blue-500"
             />
           </div>
@@ -31,6 +102,10 @@ function Signup() {
             <input
               type="email"
               placeholder="Email Address"
+              value={email}
+              onChange={(e) =>
+                setEmail(e.target.value)
+              }
               className="w-full bg-slate-800 text-white rounded-xl border border-slate-700 py-4 pl-12 pr-4 outline-none focus:border-blue-500"
             />
           </div>
@@ -41,6 +116,10 @@ function Signup() {
             <input
               type="password"
               placeholder="Password"
+              value={password}
+              onChange={(e) =>
+                setPassword(e.target.value)
+              }
               className="w-full bg-slate-800 text-white rounded-xl border border-slate-700 py-4 pl-12 pr-4 outline-none focus:border-blue-500"
             />
           </div>
@@ -50,6 +129,16 @@ function Signup() {
           </button>
 
         </form>
+
+        <p className="text-center text-gray-400 mt-6">
+          Already have an account?{" "}
+          <Link
+            to="/login"
+            className="text-blue-500"
+          >
+            Login
+          </Link>
+        </p>
 
       </div>
     </div>

@@ -1,14 +1,54 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+
 import { FaGoogle, FaGithub } from "react-icons/fa";
+
+import { signInWithEmailAndPassword } from "firebase/auth";
+
+import { auth } from "../firebase";
 
 function Login() {
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const [email, setEmail] = useState("");
+
+  const [password, setPassword] = useState("");
+
+  const handleLogin = async (e) => {
     e.preventDefault();
-    localStorage.setItem("name", name);
-localStorage.setItem("email", email);
-    navigate("/dashboard");
+
+    if (!email || !password) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    try {
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      const user = userCredential.user;
+
+      localStorage.setItem("email", user.email);
+
+      const savedName = localStorage.getItem("name");
+
+      if (!savedName) {
+        localStorage.setItem(
+          "name",
+          user.email.split("@")[0]
+        );
+      }
+
+      alert("Login successful 🚀");
+
+      navigate("/");
+    } catch (error) {
+      alert("Invalid email or password ❌");
+      console.log(error);
+    }
   };
 
   return (
@@ -29,12 +69,16 @@ localStorage.setItem("email", email);
           <input
             type="email"
             placeholder="Email Address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             className="w-full bg-slate-800 border border-slate-700 rounded-xl px-5 py-4 text-white outline-none focus:border-blue-500"
           />
 
           <input
             type="password"
             placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             className="w-full bg-slate-800 border border-slate-700 rounded-xl px-5 py-4 text-white outline-none focus:border-blue-500"
           />
 

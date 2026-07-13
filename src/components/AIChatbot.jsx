@@ -19,70 +19,116 @@ function AIChatbot() {
       text: message,
     };
 
+    setChat((prev) => [...prev, userMessage]);
+
     const msg = message.toLowerCase();
 
     let reply = "";
 
     if (msg.includes("hello") || msg.includes("hi")) {
-      reply = "Hello 👋! Kaise help kar sakta hoon?";
-    } 
-    
-    else if (msg.includes("who are you") || msg.includes("tum kon")) {
-      reply =
-        "Main YashVerse AI Assistant hoon. Main students ki padhai aur learning me help karta hoon.";
+      reply = "Hello 👋! Main YashVerse AI hoon.";
     }
 
     else if (msg.includes("python")) {
       reply =
-        "Python ek high-level programming language hai jo AI, Machine Learning aur Data Science me use hoti hai.";
+        "Python ek programming language hai jo AI, ML aur Data Science me use hoti hai.";
     }
 
-    else if (msg.includes("c language") || msg.includes("c programming")) {
+    else if (
+      msg.includes("c language") ||
+      msg.includes("c programming")
+    ) {
       reply =
-        "C programming ek basic programming language hai jo logic building ke liye bahut useful hai.";
+        "C programming logic building aur software development ke liye use hoti hai.";
     }
 
-    else if (msg.includes("ai") || msg.includes("artificial intelligence")) {
+    else if (
+      msg.includes("ai") ||
+      msg.includes("artificial intelligence")
+    ) {
       reply =
-        "AI machines ko human intelligence ki tarah kaam karne ki capability deta hai.";
+        "Artificial Intelligence machines ko smart banati hai.";
     }
 
     else if (msg.includes("machine learning")) {
       reply =
-        "Machine Learning AI ka part hai jisme machines data se learn karti hain.";
+        "Machine Learning AI ka ek hissa hai jisme computer data se seekhta hai.";
     }
 
-    else if (msg.includes("exam") || msg.includes("study")) {
+    else if (msg.includes("dbms")) {
       reply =
-        "Apna syllabus divide karo, daily practice karo aur previous year questions solve karo.";
+        "DBMS ka full form Database Management System hai.";
     }
 
-    else if (msg.includes("thank")) {
+    else if (
+      msg.includes("operating system") ||
+      msg.includes("os")
+    ) {
       reply =
-        "You're welcome 😊. Kuch bhi puchna ho to pucho.";
+        "Operating System computer ke hardware aur software ko manage karta hai.";
+    }
+
+    else if (msg.includes("data structure")) {
+      reply =
+        "Data Structure data ko organize aur store karne ka tarika hai.";
+    }
+
+    else if (msg.includes("java")) {
+      reply =
+        "Java ek object-oriented programming language hai.";
+    }
+
+    else if (
+      msg.includes("exam") ||
+      msg.includes("study")
+    ) {
+      reply =
+        "Daily thoda-thoda padhai karo aur PYQs solve karo.";
+    }
+
+    else if (msg.includes("math")) {
+      reply =
+        "Math me regular practice hi sabse important hai.";
+    }
+
+    else if (msg.includes("sgpa")) {
+      reply =
+        "SGPA calculator Dashboard me available hai.";
+    }
+
+    else if (msg.includes("notes")) {
+      reply =
+        "Notes section me jaakar apne subject ke notes dekh sakte ho.";
+    }
+
+    else if (msg.includes("pyq")) {
+      reply =
+        "PYQ section me previous year question papers available hain.";
+    }
+
+    else if (
+      msg.includes("thank") ||
+      msg.includes("thanks")
+    ) {
+      reply = "Welcome bhai 😄";
     }
 
     else {
       reply =
-        "🚀 Ye abhi YashVerse AI ka demo version hai. Jaldi hi advanced AI features add honge.";
+        "🤖 Main abhi demo mode me hoon. Jaldi hi advanced AI add ki jayegi.";
     }
-
 
     const botMessage = {
       sender: "bot",
       text: reply,
     };
 
-
-    setChat((prev) => [
-      ...prev,
-      userMessage,
-      botMessage,
-    ]);
+    setTimeout(() => {
+      setChat((prev) => [...prev, botMessage]);
+    }, 500);
 
     setMessage("");
   };
-
 
   return (
     <section className="bg-slate-950 py-20 px-6">
@@ -96,11 +142,9 @@ function AIChatbot() {
           </h2>
         </div>
 
-
         <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 h-[500px] overflow-y-auto">
 
           {chat.map((msg, index) => (
-
             <div
               key={index}
               className={`mb-4 flex ${
@@ -109,7 +153,6 @@ function AIChatbot() {
                   : "justify-start"
               }`}
             >
-
               <div
                 className={`max-w-[75%] px-5 py-3 rounded-2xl ${
                   msg.sender === "user"
@@ -119,13 +162,10 @@ function AIChatbot() {
               >
                 {msg.text}
               </div>
-
             </div>
-
           ))}
 
         </div>
-
 
         <div className="flex gap-4 mt-6">
 
@@ -142,7 +182,6 @@ function AIChatbot() {
             className="flex-1 bg-slate-900 border border-slate-700 rounded-2xl px-5 py-4 text-white outline-none"
           />
 
-
           <button
             onClick={handleSend}
             className="bg-blue-600 hover:bg-blue-700 px-6 rounded-2xl text-white"
@@ -151,7 +190,6 @@ function AIChatbot() {
           </button>
 
         </div>
-
 
       </div>
     </section>
