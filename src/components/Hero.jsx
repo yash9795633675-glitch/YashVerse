@@ -9,6 +9,7 @@ import {
   FaChartLine,
   FaSearch,
 } from "react-icons/fa";
+import { showToast } from "../utils/toast";
 
 function Hero() {
   const navigate = useNavigate();
@@ -94,7 +95,7 @@ function Hero() {
     );
 
     if (!foundSubject) {
-      alert("Subject not found 😅");
+      showToast("Subject not found 😅", "warn");
       return;
     }
 

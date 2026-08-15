@@ -8,6 +8,7 @@ import {
   FaEdit,
   FaSignOutAlt,
 } from "react-icons/fa";
+import { showToast } from "../utils/toast";
 
 function Profile() {
   const [user, setUser] = useState({
@@ -83,14 +84,14 @@ function Profile() {
       updatedUser.year
     );
 
-    alert("Profile updated successfully 🚀");
+    showToast("Profile updated successfully 🚀", "success");
   };
 
   const handleLogout = () => {
     localStorage.removeItem("name");
     localStorage.removeItem("email");
 
-    alert("Logged out successfully 👋");
+    showToast("Logged out successfully 👋", "info");
 
     window.location.href = "/login";
   };

@@ -19,6 +19,10 @@ import StudyPlanner from "../pages/StudyPlanner";
 import Admin from "../pages/Admin";
 import SubjectDetails from "../pages/SubjectDetails";
 import ProtectedRoute from "../components/ProtectedRoute";
+import FacultyLogin from "../pages/FacultyLogin";
+import AdminLogin from "../pages/AdminLogin";
+import FacultyDashboard from "../pages/FacultyDashboard";
+import StudentApproval from "../pages/StudentApproval";
 
 function AppRoutes() {
   return (
@@ -38,6 +42,17 @@ function AppRoutes() {
   }
 />
 <Route path="/saved-notes" element={<SavedNotes />} />
+<Route path="/faculty/login" element={<FacultyLogin />} />
+<Route path="/faculty" element={<FacultyLogin />} />
+<Route
+  path="/faculty/dashboard"
+  element={
+    <ProtectedRoute>
+      <FacultyDashboard />
+    </ProtectedRoute>
+  }
+/>
+<Route path="/admin/login" element={<AdminLogin />} />
 
 <Route path="/saved-pyqs" element={<SavedPyqs />} />
 <Route
@@ -70,7 +85,23 @@ function AppRoutes() {
 
       <Route path="/study-planner" element={<StudyPlanner />} />
 
-      <Route path="/admin" element={<Admin />} />
+      <Route
+  path="/admin"
+  element={
+    <ProtectedRoute>
+      <Admin />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/student-approval"
+  element={
+    <ProtectedRoute>
+      <StudentApproval />
+    </ProtectedRoute>
+  }
+/>
     </Routes>
   );
 }

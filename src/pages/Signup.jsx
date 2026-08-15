@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { FaUser, FaEnvelope, FaLock } from "react-icons/fa";
 
-import {
-  FaUser,
-  FaEnvelope,
-  FaLock,
-} from "react-icons/fa";
-
-import { auth } from "../firebase";
+import { auth, db } from "../firebase";
 
 import { createUserWithEmailAndPassword } from "firebase/auth";
+
+import {
+  doc,
+  setDoc,
+  serverTimestamp,
+} from "firebase/firestore";
+import { showToast } from "../utils/toast";
 
 function Signup() {
   const navigate = useNavigate();
@@ -20,20 +22,24 @@ function Signup() {
 
   const [password, setPassword] = useState("");
 
+  const [loading, setLoading] = useState(false);
+
   const handleSignup = async (e) => {
     e.preventDefault();
 
     if (!name || !email || !password) {
-      alert("Please fill all fields ⚠️");
+      showToast("Please fill all fields", "warn");
       return;
     }
 
     if (password.length < 6) {
-      alert("Password must be at least 6 characters");
+      showToast("Password must be at least 6 characters", "warn");
       return;
     }
 
     try {
+      setLoading(true);
+
       const userCredential =
         await createUserWithEmailAndPassword(
           auth,
@@ -43,30 +49,41 @@ function Signup() {
 
       const user = userCredential.user;
 
-      localStorage.setItem("name", name);
+      await setDoc(doc(db, "users", user.uid), {
+        uid: user.uid,
+        name: name,
+        email: email,
+        role: "student",
+        status: "pending",
+        department: "",
+        semester: "",
+        profilePhoto: "",
+        createdAt: serverTimestamp(),
+      });
 
-      localStorage.setItem("email", user.email);
+      showToast("Account created successfully 🚀", "success");
 
-      alert("Account created successfully 🚀");
-
-      navigate("/");
+      navigate("/login");
     } catch (error) {
-      if (error.code === "auth/email-already-in-use") {
-        alert("This email is already registered.");
-      } else if (error.code === "auth/invalid-email") {
-        alert("Please enter a valid email.");
-      } else if (error.code === "auth/weak-password") {
-        alert("Password is too weak.");
-      } else {
-        alert("Something went wrong.");
-      }
-
       console.log(error);
+
+      if (error.code === "auth/email-already-in-use") {
+        showToast("Email already exists.", "error");
+      } else if (error.code === "auth/invalid-email") {
+        showToast("Invalid Email.", "error");
+      } else if (error.code === "auth/weak-password") {
+        showToast("Weak Password.", "error");
+      } else {
+        showToast(error.message, "error");
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center px-6">
+
       <div className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl p-8">
 
         <h1 className="text-4xl font-bold text-white text-center">
@@ -89,9 +106,7 @@ function Signup() {
               type="text"
               placeholder="Full Name"
               value={name}
-              onChange={(e) =>
-                setName(e.target.value)
-              }
+              onChange={(e) => setName(e.target.value)}
               className="w-full bg-slate-800 text-white rounded-xl border border-slate-700 py-4 pl-12 pr-4 outline-none focus:border-blue-500"
             />
           </div>
@@ -103,9 +118,7 @@ function Signup() {
               type="email"
               placeholder="Email Address"
               value={email}
-              onChange={(e) =>
-                setEmail(e.target.value)
-              }
+              onChange={(e) => setEmail(e.target.value)}
               className="w-full bg-slate-800 text-white rounded-xl border border-slate-700 py-4 pl-12 pr-4 outline-none focus:border-blue-500"
             />
           </div>
@@ -117,15 +130,17 @@ function Signup() {
               type="password"
               placeholder="Password"
               value={password}
-              onChange={(e) =>
-                setPassword(e.target.value)
-              }
+              onChange={(e) => setPassword(e.target.value)}
               className="w-full bg-slate-800 text-white rounded-xl border border-slate-700 py-4 pl-12 pr-4 outline-none focus:border-blue-500"
             />
           </div>
 
-          <button className="w-full bg-blue-600 hover:bg-blue-700 transition py-4 rounded-xl text-white font-semibold">
-            Create Account
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-blue-600 hover:bg-blue-700 transition py-4 rounded-xl text-white font-semibold"
+          >
+            {loading ? "Creating Account..." : "Create Account"}
           </button>
 
         </form>
@@ -141,6 +156,7 @@ function Signup() {
         </p>
 
       </div>
+
     </div>
   );
 }

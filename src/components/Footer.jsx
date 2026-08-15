@@ -1,11 +1,6 @@
 import { Link } from "react-router-dom";
 
-import {
-  FaGithub,
-  FaLinkedin,
-  FaInstagram,
-  FaEnvelope,
-} from "react-icons/fa";
+import { FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa";
 
 function Footer() {
   return (
@@ -80,28 +75,25 @@ function Footer() {
           <div className="flex gap-5 text-2xl text-slate-400">
 
             <a
-              href="#"
-              className="hover:text-white hover:scale-110 transition"
-            >
-              <FaGithub />
-            </a>
-
-            <a
-              href="#"
+              href="https://www.linkedin.com/in/yash-tiwari-b857b53b9"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hover:text-blue-500 hover:scale-110 transition"
             >
               <FaLinkedin />
             </a>
 
             <a
-              href="#"
+              href="https://www.instagram.com/yashtiwari.33"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hover:text-pink-500 hover:scale-110 transition"
             >
               <FaInstagram />
             </a>
 
             <a
-              href="#"
+              href="mailto:yash9795633675@gmail.com"
               className="hover:text-red-500 hover:scale-110 transition"
             >
               <FaEnvelope />
@@ -114,7 +106,7 @@ function Footer() {
       </div>
 
       <div className="text-center text-slate-500 mt-10 border-t border-slate-800 pt-6">
-        © {new Date().getFullYear()} YashVerse • Built by Yash Tiwari 🚀
+        © {new Date().getFullYear()} YashVerse. Designed & maintained by Yash Tiwari.
       </div>
 
     </footer>

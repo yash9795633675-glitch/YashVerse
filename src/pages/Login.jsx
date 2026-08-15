@@ -1,53 +1,81 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
 import { FaGoogle, FaGithub } from "react-icons/fa";
 
 import { signInWithEmailAndPassword } from "firebase/auth";
+import { doc, getDoc } from "firebase/firestore";
 
-import { auth } from "../firebase";
+import { auth, db } from "../firebase";
+import { showToast } from "../utils/toast";
 
 function Login() {
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
-
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
 
     if (!email || !password) {
-      alert("Please fill all fields");
+      showToast("Please fill all fields.", "warn");
       return;
     }
 
     try {
-      const userCredential = await signInWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
+      setLoading(true);
+
+      const userCredential =
+        await signInWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
 
       const user = userCredential.user;
 
-      localStorage.setItem("email", user.email);
+      const userRef = doc(db, "users", user.uid);
 
-      const savedName = localStorage.getItem("name");
+      const userSnap = await getDoc(userRef);
 
-      if (!savedName) {
-        localStorage.setItem(
-          "name",
-          user.email.split("@")[0]
-        );
+      if (!userSnap.exists()) {
+        showToast("User data not found.", "error");
+
+        return;
       }
 
-      alert("Login successful 🚀");
+      const userData = userSnap.data();
 
-      navigate("/");
-    } catch (error) {
-      alert("Invalid email or password ❌");
+      if (userData.role !== "student") {
+        showToast("This account is not registered as Student.", "error");
+
+        return;
+      }
+
+      localStorage.setItem("name", userData.name);
+
+      localStorage.setItem("email", userData.email);
+
+      localStorage.setItem("role", userData.role);
+
+      showToast("Login successful 🎉", "success");
+
+      navigate("/dashboard");
+          } catch (error) {
       console.log(error);
+
+      if (error.code === "auth/invalid-credential") {
+        showToast("Invalid email or password.", "error");
+      } else if (error.code === "auth/user-not-found") {
+        showToast("User not found.", "error");
+      } else if (error.code === "auth/wrong-password") {
+        showToast("Wrong password.", "error");
+      } else {
+        showToast(error.message, "error");
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -57,7 +85,7 @@ function Login() {
       <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl">
 
         <h1 className="text-4xl font-bold text-center text-white mb-2">
-          Welcome Back 👋
+          Student Login 👨‍🎓
         </h1>
 
         <p className="text-slate-400 text-center mb-8">
@@ -84,9 +112,10 @@ function Login() {
 
           <button
             type="submit"
+            disabled={loading}
             className="w-full bg-blue-600 hover:bg-blue-700 py-4 rounded-xl text-white font-semibold transition"
           >
-            Login
+            {loading ? "Logging in..." : "Login"}
           </button>
 
         </form>
@@ -96,15 +125,20 @@ function Login() {
           <span className="text-slate-400 text-sm">OR</span>
           <div className="h-[1px] bg-slate-700 flex-1"></div>
         </div>
+                <div className="space-y-4">
 
-        <div className="space-y-4">
-
-          <button className="w-full border border-slate-700 py-3 rounded-xl flex items-center justify-center gap-3 text-white hover:bg-slate-800">
+          <button
+            type="button"
+            className="w-full border border-slate-700 py-3 rounded-xl flex items-center justify-center gap-3 text-white hover:bg-slate-800"
+          >
             <FaGoogle />
             Continue with Google
           </button>
 
-          <button className="w-full border border-slate-700 py-3 rounded-xl flex items-center justify-center gap-3 text-white hover:bg-slate-800">
+          <button
+            type="button"
+            className="w-full border border-slate-700 py-3 rounded-xl flex items-center justify-center gap-3 text-white hover:bg-slate-800"
+          >
             <FaGithub />
             Continue with GitHub
           </button>
@@ -113,10 +147,26 @@ function Login() {
 
         <p className="text-center text-slate-400 mt-8">
           Don't have an account?{" "}
-          <Link to="/signup" className="text-blue-500">
+          <Link to="/signup" className="text-blue-500 hover:underline">
             Sign Up
           </Link>
         </p>
+
+        <div className="mt-6 text-center">
+          <Link
+            to="/faculty/login"
+            className="text-sm text-yellow-400 hover:underline block"
+          >
+            Faculty Login
+          </Link>
+
+          <Link
+            to="/admin/login"
+            className="text-sm text-red-400 hover:underline mt-2 block"
+          >
+            Admin Login
+          </Link>
+        </div>
 
       </div>
 
